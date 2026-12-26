@@ -6,13 +6,14 @@ Replaces heavy OEM/third-party control centers with instant, event-driven **AC v
 
 ## Features
 
-- **Zero background bloat:** Single ~30 KB compiled `.NET Framework 4.x` executable (~24–50 MB RAM, no Windows service, no third-party drivers).
+- **Zero background bloat:** Single ~45 KB compiled `.NET Framework 4.x` executable (no WebView2/Electron, no Windows service, no third-party drivers).
+- **Acer Nitro V 15 Dashboard UI:** Click/double-click the angular Nitro **N** tray icon to open a matte-obsidian (`#0B0D12`) dashboard with diagonal lid etching, Nitro crimson (`#E61E2A`) & electric cyan (`#00D8FF`) accents, chamfered buttons, live circular CPU/GPU thermal gauges, and a live dual fan-curve plot. When hidden to tray on battery, the UI timer stops completely (`0%` idle wakeups).
 - **Event-driven AC / Battery switching** (`SystemEvents.PowerModeChanged`):
   - **Plugged in (AC):** Acer EC `Turbo` (`0x050B` with automatic fallback to `0x040B` when firmware rejects `0x050B`), calibrated Smart Fan Curve, `144 Hz` (configurable), OBS pinned to dGPU (`GpuPreference=2;`), optional MSI Afterburner `-profile1` (applied & exited cleanly so zero tray polling remains).
   - **On battery (DC):** Acer EC `Quiet` (`0x000B` with fallback to `0x010B`), EC `Auto` fans (**polling timer stops completely** for `0%` CPU wakeups on battery), `60 Hz` (configurable), OBS pinned to iGPU (`GpuPreference=1;`), optional MSI Afterburner `-profile3`.
 - **Battery Health Limit (`BatteryControl` WMI):** 80% / 100% toggle using the 5-byte `uReservedIn` buffer required by newer Acer Nitro BIOS/MOF revisions.
 - **Safety first:** Fail-safe restores EC `Auto` fan control immediately on sensor read error, write error, app exit, or Windows logoff/shutdown.
-- **System Tray Menu:** Live hover tooltip & status line (temps, RPMs, mode), manual **Power Mode** (`Auto`, `Turbo`, `Balanced`, `Quiet`), **Fan Control** (`Smart`, `EC Auto`, `Max`), **Battery Limit** (`80%`, `100%`), **Re-sync Now**, and **Open Log**.
+- **Dark Nitro-themed Tray Menu:** Live hover tooltip & status line (temps, RPMs, mode), **Open Nitro Dashboard**, manual **Power Mode** (`Auto`, `Turbo`, `Balanced`, `Quiet`), **Fan Control** (`Smart`, `EC Auto`, `Max`), **Battery Limit** (`80%`, `100%`), **Re-sync Now**, and **Open Log**.
 
 ## Default AC Smart Fan Curve
 
